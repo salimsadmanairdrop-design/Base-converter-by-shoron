@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Base Converter | Salim Sadman Shoron</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#0f172a;
+  --card:#020617;
+  --text:#e5e7eb;
+  --accent:#38bdf8;
+}
+body.light{
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --text:#020617;
+}
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  padding:20px;
+  text-align:center;
+}
+header h1{
+  margin:0;
+  color:var(--accent);
+}
+.toggle{
+  margin-top:10px;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+select,input{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:var(--accent);
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{
+  opacity:.9;
+}
+.result{
+  margin-top:15px;
+  padding:15px;
+  background:#020617;
+  border-radius:8px;
+  word-wrap:break-word;
+}
+footer{
+  text-align:center;
+  padding:15px;
+  opacity:.9;
+}
+footer a{
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:bold;
+}
+footer a:hover{
+  text-decoration:underline;
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Base Converter</h1>
+  <p>Binary • Decimal • Octal • Hexadecimal</p>
+  <div class="toggle">
+    <button onclick="toggleMode()">🌙 Dark / ☀ Light</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+
+    <div class="grid">
+      <input type="text" id="input" placeholder="Enter number">
+
+      <select id="from">
+        <option value="2">Binary (Base 2)</option>
+        <option value="8">Octal (Base 8)</option>
+        <option value="10" selected>Decimal (Base 10)</option>
+        <option value="16">Hexadecimal (Base 16)</option>
+      </select>
+
+      <select id="to">
+        <option value="2">Binary (Base 2)</option>
+        <option value="8">Octal (Base 8)</option>
+        <option value="10">Decimal (Base 10)</option>
+        <option value="16">Hexadecimal (Base 16)</option>
+      </select>
+
+      <button onclick="convert()">Convert</button>
+    </div>
+
+    <div class="result" id="output">
+      Result will appear here...
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  Developed by  
+  <a href="https://www.facebook.com/salimsadmanshoron" target="_blank">
+    Salim Sadman Shoron
+  </a>
+</footer>
+
+<script>
+function convert(){
+  const value=document.getElementById("input").value.trim();
+  const from=parseInt(document.getElementById("from").value);
+  const to=parseInt(document.getElementById("to").value);
+  const out=document.getElementById("output");
+
+  if(value===""){
+    out.innerText="❌ Please enter a value";
+    return;
+  }
+  try{
+    const decimal=parseInt(value,from);
+    if(isNaN(decimal)) throw "error";
+    out.innerText="✅ Result: "+decimal.toString(to).toUpperCase();
+  }catch{
+    out.innerText="❌ Invalid number for selected base";
+  }
+}
+
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
